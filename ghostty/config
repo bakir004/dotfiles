@@ -23,9 +23,9 @@
 # window-padding-x = 2
 theme = Rose Pine
 font-size = 18
-background-opacity = 0.85
+background-opacity = 0.7
 background-blur-radius = 50
-background = #09160c
+background = #070707
 window-decoration = true
 #
 # # Spacing around the equals sign does not matter.

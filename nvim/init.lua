@@ -29,6 +29,24 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
+-- Hide diagnostics only in the PRS/mensurflow repository.
+do
+  local root = vim.fn.expand("~/Desktop/fax/Semestar VII/PRS") .. "/"
+  local function hide_prs_diagnostics(buf)
+    local name = vim.api.nvim_buf_get_name(buf)
+    if name:sub(1, #root) == root then
+      vim.diagnostic.enable(false, { bufnr = buf })
+    end
+  end
+  vim.api.nvim_create_autocmd({ "BufEnter", "BufFilePost", "LspAttach" }, {
+    group = vim.api.nvim_create_augroup("PrsDisableDiagnostics", { clear = true }),
+    callback = function(event) hide_prs_diagnostics(event.buf) end,
+  })
+  for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+    hide_prs_diagnostics(buf)
+  end
+end
+
 vim.o.number = true
 vim.o.relativenumber = true
 vim.o.mouse = "a"
